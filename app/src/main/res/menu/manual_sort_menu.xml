@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 自定义排序页顶栏的「完成」动作：只显示对勾图标，标题仅作无障碍描述 -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_done"
+        android:icon="@drawable/ic_check_24"
+        android:title="@string/manual_sort_done"
+        app:showAsAction="always" />
+</menu>

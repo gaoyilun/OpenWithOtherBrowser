@@ -1,0 +1,54 @@
+<!--
+  「双栏」布局的极简线稿预览：弹窗外框 + 两列并排的圆角卡片（每张含图标圆 + 名称线）。
+  与 ic_preview_layout_list / _grid 同一套线宽与外框尺寸，三个并排看能直接对比。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:tint="?attr/colorOnSurfaceVariant"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- 弹窗 / 面板外框 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M11,5 H37 A5,5 0 0 1 42,10 V38 A5,5 0 0 1 37,43 H11 A5,5 0 0 1 6,38 V10 A5,5 0 0 1 11,5 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.8" />
+
+    <!-- 左卡片 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M11.5,12 H20.5 A2,2 0 0 1 22.5,14 V34 A2,2 0 0 1 20.5,36 H11.5 A2,2 0 0 1 9.5,34 V14 A2,2 0 0 1 11.5,12 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M14,19 A2,2 0 1 1 18,19 A2,2 0 1 1 14,19 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,27.5 H20"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+
+    <!-- 右卡片 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M27.5,12 H36.5 A2,2 0 0 1 38.5,14 V34 A2,2 0 0 1 36.5,36 H27.5 A2,2 0 0 1 25.5,34 V14 A2,2 0 0 1 27.5,12 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M30,19 A2,2 0 1 1 34,19 A2,2 0 1 1 30,19 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M28,27.5 H36"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+</vector>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      Material 3 规范下，语义色全部由主题提供：
+        文字 → ?attr/colorOnSurface / ?attr/colorOnSurfaceVariant
+        强调 → ?attr/colorPrimary / ?attr/colorPrimaryContainer
+        容器 → ?attr/colorSurface / ?attr/colorSurfaceContainer
+      这里不再硬编码主色/强调色，以免与动态取色（Material You）冲突。
+    -->
+
+    <!-- 启动器图标改为位图资源（mipmap-*dpi/ic_launcher.png，由 design/icon-2026-11 母版导出），
+         渐变与圆角已烘焙进图片，此处不再定义图标背景色 -->
+
+    <!-- 底部面板外的遮罩（MD3 scrim）。MD3 未暴露可直接引用的 scrim 属性，故定义为色值 -->
+    <color name="scrim">#99000000</color>
+</resources>

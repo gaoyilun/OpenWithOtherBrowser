@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- 未设为默认浏览器提示条：作为列表首项，跟随页面一起滚动 -->
+    <com.elleng.openwithotherbrowser.ui.preferences.DefaultBrowserAlertPreference
+        android:key="default_browser_alert" />
+
+    <PreferenceCategory app:title="@string/category_default_open">
+        <com.elleng.openwithotherbrowser.ui.preferences.MaterialSwitchPreference
+            android:key="auto_jump"
+            android:icon="@drawable/ic_set_transfer"
+            android:title="@string/auto_jump"
+            android:summary="@string/auto_jump_summary_off"
+            android:defaultValue="false" />
+
+        <com.elleng.openwithotherbrowser.ui.preferences.WebBrowserSelectPreference
+            android:defaultValue=""
+            android:key="default_web_browser"
+            android:icon="@drawable/ic_set_browser"
+            android:title="@string/default_web_browser"
+            app:widgetLayout="@layout/pref_widget_browser_icon" />
+
+        <com.elleng.openwithotherbrowser.ui.preferences.CountDownPreference
+            android:defaultValue="30"
+            android:key="default_browser_count_down"
+            android:icon="@drawable/ic_set_clock"
+            android:title="@string/wait_time" />
+
+        <!-- 域名规则：自动跳转的分流依据之一，归入本分组；
+             始终显示（纯选择器模式下规则仍用于把对应应用置顶/高亮，也随时可配置） -->
+        <Preference
+            android:key="domain_rules"
+            android:icon="@drawable/ic_set_rule"
+            android:title="@string/domain_rules"
+            android:summary="@string/domain_rules_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/category_list_sort">
+        <!-- 自定义：选项行带线稿预览（列表 / 网格各一张简笔画） -->
+        <com.elleng.openwithotherbrowser.ui.preferences.LayoutModePreference
+            android:key="layout_mode"
+            android:icon="@drawable/ic_set_view"
+            android:title="@string/layout_mode"
+            android:entries="@array/layout_mode_entries"
+            android:entryValues="@array/layout_mode_values"
+            android:defaultValue="list"
+            app:useSimpleSummaryProvider="true" />
+
+        <!-- 关闭 simpleSummaryProvider：已授权「使用情况访问」时要在描述后追加「已授权」 -->
+        <com.elleng.openwithotherbrowser.ui.preferences.SortModePreference
+            android:key="sort_mode"
+            android:icon="@drawable/ic_set_sort"
+            android:title="@string/sort_mode"
+            android:entries="@array/sort_mode_entries"
+            android:entryValues="@array/sort_mode_values"
+            android:defaultValue="usage" />
+
+        <Preference
+            android:key="manual_sort"
+            android:icon="@drawable/ic_set_reorder"
+            android:title="@string/manual_sort"
+            android:summary="@string/manual_sort_summary" />
+
+        <com.elleng.openwithotherbrowser.ui.preferences.UsageAccessPreference
+            android:key="usage_access"
+            android:icon="@drawable/ic_set_insights"
+            android:title="@string/usage_access"
+            android:summary="@string/usage_access_not_granted" />
+
+        <com.elleng.openwithotherbrowser.ui.preferences.MaterialSwitchPreference
+            android:key="always_show_package_name"
+            android:icon="@drawable/ic_set_label"
+            android:title="@string/always_show_package_name"
+            android:summary="@string/always_show_package_name_summary"
+            android:defaultValue="false" />
+
+        <!-- 应用管理（隐藏 / 置顶）：合并入口，从「规则与隐藏」分类移入 -->
+        <Preference
+            android:key="browser_not_show_list"
+            android:icon="@drawable/ic_set_hide"
+            android:title="@string/browser_not_show_list"
+            android:summary="@string/hidden_apps_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/category_download">
+        <com.elleng.openwithotherbrowser.ui.preferences.MaterialSwitchPreference
+            android:key="enable_downloader"
+            android:icon="@drawable/ic_set_cloud_download"
+            android:title="@string/enable_downloader"
+            android:summary="@string/enable_downloader_summary" />
+
+        <com.elleng.openwithotherbrowser.ui.preferences.DownloaderSelectPreference
+            android:key="default_downloader"
+            android:icon="@drawable/ic_set_download"
+            android:title="@string/default_downloader"
+            app:widgetLayout="@layout/pref_widget_browser_icon" />
+
+        <Preference
+            android:key="download_dir"
+            android:icon="@drawable/ic_folder_24"
+            android:title="@string/download_dir" />
+    </PreferenceCategory>
+
+    <!-- 链接分词：把被刻意插入干扰字符的链接拆成可勾选片段，手动还原真实链接 -->
+    <PreferenceCategory app:title="@string/category_tokenizer">
+        <com.elleng.openwithotherbrowser.ui.preferences.MaterialSwitchPreference
+            android:key="enable_tokenizer"
+            android:icon="@drawable/ic_set_tokenizer"
+            android:title="@string/enable_tokenizer"
+            android:summary="@string/enable_tokenizer_summary"
+            android:defaultValue="false" />
+
+        <com.elleng.openwithotherbrowser.ui.preferences.MaterialSwitchPreference
+            android:key="tokenizer_auto_enter"
+            android:icon="@drawable/ic_set_tokenizer_auto"
+            android:title="@string/tokenizer_auto_enter"
+            android:summary="@string/tokenizer_auto_enter_summary"
+            android:defaultValue="false" />
+    </PreferenceCategory>
+
+    <!-- 备份与还原：两个动作收在一行，点击后用系统文件选择器导出 / 导入 -->
+    <Preference
+        android:key="backup_restore"
+        android:icon="@drawable/ic_set_backup"
+        android:title="@string/backup_restore"
+        android:summary="@string/backup_restore_summary" />
+
+    <Preference
+        android:key="about"
+        android:icon="@drawable/ic_set_about"
+        android:title="@string/about" />
+
+</PreferenceScreen>

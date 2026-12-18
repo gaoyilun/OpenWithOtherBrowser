@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      权限总览：不申请任何危险权限。
+      Android 11+ 包可见性按 LinkSheet 的做法申请 QUERY_ALL_PACKAGES（normal 权限）：
+      本应用的核心功能就是列举并选择任意应用（规则目标 / 隐藏名单都可能指向任意包），
+      下面的 <queries> 精准声明仍保留，作为可见性兜底与意图文档。
+    -->
+
+    <!--
+      Android 11+ 包可见性补充：对常见浏览器 / 分享目标做精准声明。
+      注意：真正决定「能看到多少」的是查询 flag（MATCH_ALL，见 AppResolver），
+      <queries> 只负责让这些包对我们可见；两者缺一不可。
+      <queries> 的 <intent> 只能放一个 <data>，故 http / https 各写一条。
+    -->
+    <queries>
+        <!--
+          浏览器候选的可见性声明。
+          注意：真正决定「能看到多少」的是查询 flag（MATCH_ALL，见 AppResolver），
+          <queries> 只负责让这些包对我们可见；两者缺一不可。
+          <queries> 的 <intent> 只能放一个 <data>，故 http / https 各写一条。
+        -->
+        <!-- 1) VIEW + BROWSABLE + http/https：Chrome/Edge/Firefox 等标准浏览器主 filter -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="http" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <!-- 2) VIEW + DEFAULT + http/https：只用 DEFAULT 声明、无 BROWSABLE 的浏览器 -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <data android:scheme="http" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <data android:scheme="https" />
+        </intent>
+        <!-- 3) APP_BROWSER：仅以该类别声明 http(s) 入口的浏览器 -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.APP_BROWSER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <category android:name="android.intent.category.APP_BROWSER" />
+        </intent>
+        <!-- 分享文本 / 图片（chenmc 的 SEND 入口） -->
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="text/plain" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="image/*" />
+        </intent>
+    </queries>
+
+    <!-- LinkSheet Interconnect 契约要求的自定义权限（protectionLevel=normal，安装即自动授予）。
+         权限名按包名命名空间，与 LinkSheet 的 fe.linksheet.permission.INTERCONNECT 是不同字符串，不会冲突。
+         官方客户端库 LinkSheetConnector 绑定前必须持有此权限，否则返回 NoPermission。 -->
+    <permission
+        android:name="com.elleng.openwithotherbrowser.permission.INTERCONNECT"
+        android:protectionLevel="normal" />
+
+    <!-- 自研下载器通过 HttpURLConnection 联网下载，必须声明 INTERNET（缺它会报
+         "Permission denied (missing INTERNET permission?)"） -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Android 14+ 启动前台服务（含 specialUse 类型）必须声明此权限 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- 自研下载器：前台服务类型 dataSync（Android 14+ 要求单独声明） -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- Interconnect 服务：前台服务类型 specialUse（Android 14+ 要求单独声明，
+         且与 service 的 android:foregroundServiceType="specialUse" 配对，
+         否则 startForeground 在 API 34+ 会因缺少类型而抛异常 / 无法拉起） -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- 下载进度 / 完成通知（Android 13+ 运行时请求，未授权时下载仍进行、只是无通知） -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Android 16 起「Live Updates（实时更新）」的强制前提：没有它系统绝不会把
+         ongoing 通知提升为实时更新（状态栏胶囊 / 锁屏置顶 / 小米超级岛）。
+         protectionLevel=normal，安装即自动授予，无需运行时申请。 -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+
+    <!-- 打开下载好的 APK：Android 8+ 需在系统设置中开启「安装未知应用」；
+         声明此权限后可由 ApkInstallActivity 引导用户到设置页授权。 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- 下载器：写公共 Download 目录（API 29+ 由 DownloadManager 处理，无需权限；
+         仅旧版本需要此权限，故限定 maxSdkVersion=28） -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!-- 使用情况统计排序：读取系统 UsageStats（appop 特殊权限，需用户在系统设置手动授予）。 -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!--
+      任意应用可见性（normal 权限，安装即授予）。
+      历史：曾按 chenmc 的做法不申请，只靠下面的 <queries> 精准声明。
+      但实测发现规则目标应用可能被可见性过滤挡在 getPackageInfo 之外
+      （com.sina.weibo 就声明了 http/https 的 VIEW filter，却依然查不到），
+      表现为规则页只显示包名 + 默认图标、候选列表里也看不到它。
+      本应用的核心功能就是列举并选择任意应用，故按 LinkSheet 的做法申请此权限。
+    -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <application
+        android:name=".OpenWithApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme.Light"
+        android:enableOnBackInvokedCallback="true"
+        tools:targetApi="36">
+
+        <!-- 更新 APK 的 FileProvider：UpdateDownloader 下载到应用专属目录后，
+             经此 provider 授权给系统安装器。authorities 与代码里
+             "${packageName}.fileprovider" 严格对应；路径声明见 @xml/file_paths。 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- ========== 设置主页（桌面入口） ========== -->
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ========== 核心：链接选择页（chenmc BrowserSelectActivity 的对位） ========== -->
+        <!--
+          这里刻意【不】给 BottomSheetActivity 自身挂任何 intent-filter。
+
+          依据（LinkSheet 实测清单，analysis/linksheet_manifest_full.txt:137-145）：
+          fe.linksheet.activity.BottomSheetActivity 自身零 intent-filter，
+          全部入口都由 activity-alias 承载。若我们再让 activity 自身携带
+          chenmc 的 VIEW/SEND filter，那么在点击一个 https 链接时，
+          activity 自身 + ViewIntentHandler + ViewIntentWithMimeTypeHandler
+          会同时命中，系统的「打开方式」列表里本 App 就会出现多项。
+
+          因此统一采用 LinkSheet 的结构：activity 只做容器，入口全部走 alias。
+        -->
+        <!--
+          android:taskAffinity="" 是关键：
+          第三方 App（微信 / Chrome / 微博等）发起 ACTION_VIEW 时经常带
+          FLAG_ACTIVITY_NEW_TASK。默认 affinity = 我们的包名，Android 会据此找到
+          **本 App 已存在的任务并整体带到前台**（连桌面入口 SettingsActivity 一起），
+          观感就是「跳转到了我们的 App」而不是「叠在原应用上」。
+          置空 affinity 后它永远不会匹配到本 App 的既有任务，只会新建一个只含本页的
+          任务；窗口本身是透明的，依然叠在调用方 App 之上。
+
+          android:launchMode="singleTask" 配合空 affinity：重复唤醒时复用同一实例并
+          走 onNewIntent → loadIncoming 的全量复位路径。若缺省（standard），外部带
+          NEW_TASK 的 VIEW/SEND 会新建第二个实例，两个透明弹窗叠加、旧倒计时继续跑，
+          「重复唤醒修复」在最常见的场景下不可达（审查 P0-2）。
+        -->
+        <activity
+            android:name=".ui.BottomSheetActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:enableOnBackInvokedCallback="true"
+            android:theme="@style/AppTheme.Translucent" />
+
+        <!-- ========== LinkSheet 入口契约（activity-alias 命名与 LinkSheet 完全一致） ========== -->
+
+        <activity-alias
+            android:name="fe.linksheet.intent.ViewIntentHandler"
+            android:exported="true"
+            android:targetActivity=".ui.BottomSheetActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.APP_BROWSER" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="fe.linksheet.intent.ViewIntentWithMimeTypeHandler"
+            android:exported="true"
+            android:targetActivity=".ui.BottomSheetActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.APP_BROWSER" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:mimeType="text/html" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/xhtml+xml" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="fe.linksheet.intent.SendIntentHandler"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:targetActivity=".ui.BottomSheetActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+
+        <!--
+          LinkSheet 里它与 SendIntentHandler 的 intent-filter 完全相同，
+          唯一区别是这条 meta-data（LinkSheet 内部用它标记「转发到指定 profile」）。
+          本 App 没有 profile 概念，这条 alias 只是 SendIntentHandler 的纯重复项，
+          若保持 enabled 会在系统分享菜单里让本 App 出现两条一模一样的条目
+          （一条 label=open_with、一条用 App 名）。故默认 disabled，消除重复；
+          若日后要接入 profile 转发再打开。
+        -->
+        <activity-alias
+            android:name="fe.linksheet.intent.SwitchProfileSendIntentHandler"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".ui.BottomSheetActivity">
+            <meta-data
+                android:name="app.linksheet.profile.FORWARD"
+                android:value="true" />
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="fe.linksheet.action.ContextMenuActionHandler"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:targetActivity=".ui.BottomSheetActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="fe.linksheet.intent.NfcIntentHandler"
+            android:exported="true"
+            android:targetActivity=".ui.BottomSheetActivity">
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- LinkSheet 中该 alias 本身就是 android:enabled="false"，此处保持一致 -->
+        <activity-alias
+            android:name="fe.linksheet.intent.SearchIntentHandler"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".ui.BottomSheetActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.WEB_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <!--
+          ========== chenmc 独有场景的入口（用本 App 自己的 alias 名） ==========
+          chenmc 的两个入口契约是：
+            VIEW + scheme(http|https|ftp) + DEFAULT + BROWSABLE
+            SEND + mimeType(text/plain|image/*) + DEFAULT
+          其中 http/https 已被 LinkSheet 的 ViewIntentHandler 覆盖，
+          SEND text/plain 已被 LinkSheet 的 SendIntentHandler 覆盖，
+          这里只补 LinkSheet 没有的两块，避免与上面 6 个 alias 产生重复匹配项。
+
+          注意：这两块在 chenmc 里是和 http/https、text/plain 写在同一个
+          intent-filter 里的，拆成独立 alias 后功能等价（Intent 按 data 匹配，
+          不按 filter 归属），且不会产生额外的列表项。
+        -->
+        <activity-alias
+            android:name="com.elleng.openwithotherbrowser.intent.FtpViewIntentHandler"
+            android:exported="true"
+            android:targetActivity=".ui.BottomSheetActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="ftp" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.elleng.openwithotherbrowser.intent.ImageSendIntentHandler"
+            android:exported="true"
+            android:label="@string/image_send_label"
+            android:targetActivity=".ui.BottomSheetActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- ========== 多链接选择页（chenmc BrowserSelectActivity2 的对位，内部启动） ========== -->
+        <!-- 与 BottomSheetActivity 同样声明 configChanges：转屏走本页自处理，
+             避免 onStop 自清理把分词状态 / 倒计时全部丢掉（审查 #5 同因）。 -->
+        <activity
+            android:name=".ui.MultiLinkActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/open_with_specified_app" />
+
+        <activity
+            android:name=".ui.DomainNameActivity"
+            android:exported="false"
+            android:label="@string/domain_name_preference" />
+
+        <activity
+            android:name=".ui.DomainRulesActivity"
+            android:exported="false"
+            android:label="@string/domain_rules" />
+
+        <activity
+            android:name=".ui.HiddenAppsActivity"
+            android:exported="false"
+            android:label="@string/browser_not_show_list" />
+
+        <!--
+          ========== LinkSheet Custom Tabs 契约 ==========
+          作用见 fe.linksheet.customtab.LinkSheetCustomTabsService 的类注释：
+          它不渲染页面，只让第三方 App 认定本机存在 Custom Tabs provider，
+          从而让他们愿意走 CustomTabsIntent；真正打开链接的 ACTION_VIEW
+          仍由下面的 ViewIntentHandler 系列 alias 接住。
+          注意：intent-filter 里只有 action、没有 category（与 LinkSheet 一致）。
+        -->
+        <service
+            android:name="fe.linksheet.customtab.LinkSheetCustomTabsService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.support.customtabs.action.CustomTabsService" />
+            </intent-filter>
+        </service>
+
+        <!-- ========== LinkSheet Interconnect 契约 ========== -->
+        <!--
+          类名沿用 LinkSheet 的 app.linksheet.service.InterconnectService2，
+          AIDL 描述符沿用 fe.linksheet.interconnect.ILinkSheetService，
+          使按 LinkSheet 习惯编写的客户端无需改代码。
+
+          关于权限（依据 LinkSheet/flavors 官方源码核实）：
+          官方用 <pkg>.permission.INTERCONNECT（protectionLevel=normal）保护此服务，
+          且官方客户端库 LinkSheetConnector 绑定前必须持有该权限，否则直接返回 NoPermission。
+          注意：权限名按「包名」命名空间——本项目若声明，应为
+          com.elleng.openwithotherbrowser.permission.INTERCONNECT，与 LinkSheet 的
+          fe.linksheet.permission.INTERCONNECT 是【完全不同】的字符串，【不会】冲突
+          （早期注释误以为会冲突，结论已纠正）。是否补齐权限 + 前台服务化，见 §2.4.4，待确认。
+        -->
+        <!--
+          LinkSheet Interconnect 契约的 AIDL 服务。
+          对齐官方：① 受 com.elleng.openwithotherbrowser.permission.INTERCONNECT 保护；
+          ② foregroundServiceType=specialUse（API34+ 必须配 PROPERTY_SPECIAL_USE_FGS_SUBTYPE），
+             因为官方客户端 LinkSheetConnector 用 startForegroundService 启动本服务，
+             不在 5s 内 startForeground 会导致调用方 ANR；
+          ③ 对话框结束（EXTRA_MESSENGER 收到 MSG_CHOOSER_FINISHED）即 stopForeground，
+             故通知只在域名选择期间短暂出现，非常驻。
+        -->
+        <service
+            android:name="app.linksheet.service.InterconnectService2"
+            android:exported="true"
+            android:foregroundServiceType="specialUse"
+            android:permission="com.elleng.openwithotherbrowser.permission.INTERCONNECT">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Interconnect third-party domain selection" />
+        </service>
+
+        <!-- Interconnect selectDomains 拉起的域名确认页 -->
+        <activity
+            android:name=".ui.SelectDomainsConfirmationActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:theme="@style/AppTheme.Translucent" />
+
+        <!-- 手动排序页 -->
+        <activity
+            android:name=".ui.ManualSortActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@style/AppTheme.Light" />
+
+        <!-- 下载完成通知点击后打开文件；安装包在此校验「安装未知应用」权限并引导授权 -->
+        <activity
+            android:name=".ui.ApkInstallActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/AppTheme.Translucent" />
+
+        <!-- 自研简易下载器（前台服务：进度通知 / 暂停 / 取消 / 完成通知） -->
+        <service
+            android:name=".service.DownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+    </application>
+</manifest>

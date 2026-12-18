@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 应用管理页的更多菜单：可勾选的开关项 -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/menu_show_hidden_in_more"
+        android:checkable="true"
+        android:title="@string/show_hidden_in_more"
+        app:showAsAction="never" />
+</menu>

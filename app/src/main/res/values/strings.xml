@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">用其他浏览器打开</string>
+
+    <!-- 入口别名 -->
+    <string name="open_with">打开方式</string>
+    <string name="open_with_specified_app">用指定应用打开</string>
+
+    <!-- 设置项 -->
+    <string name="settings">设置</string>
+    <string name="category_default_open">自动打开</string>
+    <string name="category_list_sort">列表与排序</string>
+    <string name="category_download">下载</string>
+    <string name="category_tokenizer">链接分词</string>
+    <string name="enable_tokenizer">链接分词</string>
+    <string name="enable_tokenizer_summary">把被插入干扰字符的链接拆成片段，勾选后还原真实链接</string>
+    <string name="tokenizer_auto_enter">默认进入分词态</string>
+    <string name="tokenizer_auto_enter_summary">开启后链接一进入就是分词态，无需点编辑按钮</string>
+    <!-- 链接分词交互 -->
+    <string name="token_edit">编辑链接片段</string>
+    <string name="token_edit_all">编辑全部</string>
+    <string name="token_edit_single">编辑此片段</string>
+    <string name="token_confirm_title">链接含中文，请确认</string>
+    <string name="token_confirm_message">已还原的链接包含中文字符，请确认无误后再打开：\n\n%1$s</string>
+    <string name="token_confirm_open">确认打开</string>
+    <string name="token_confirm_back">返回编辑</string>
+    <string name="default_web_browser">自动打开默认浏览器</string>
+    <string name="default_web_browser_none">未设置·仅域名规则自动跳转相应应用</string>
+    <string name="default_web_browser_selected">%1$s·域名规则外应用默认用它打开</string>
+    <string name="auto_jump">自动跳转</string>
+    <string name="auto_jump_summary_off">已关闭·每次需手动选择浏览器</string>
+    <string name="auto_jump_summary_on">已开启·将跳转域名相应应用或默认浏览器</string>
+    <string name="layout_mode">弹窗布局</string>
+    <string name="always_show_package_name">始终显示包名</string>
+    <string name="always_show_package_name_summary">在候选列表中显示每个应用的包名</string>
+    <string name="usage_access">使用情况访问权限</string>
+    <string name="usage_access_granted">已授权：将按系统使用频率与最近使用排序</string>
+    <string name="usage_access_not_granted">当前按照应用内使用频率，授权后可按系统使用频率排序</string>
+    <!-- 「使用情况访问权限」行右侧的文字按钮：点击后永久隐藏整行 -->
+    <string name="ignore">忽略</string>
+    <!-- 排序方式描述的授权后缀：已授权使用情况访问后追加在「按使用情况排序」之后 -->
+    <string name="sort_mode_authorized_suffix">%1$s · 已授权</string>
+    <!-- 自动打开默认浏览器（原「默认浏览器」）：自动跳转开启后，选中应用即全局自动打开的目标；选「无」则仅域名规则自动打开 -->
+    <string name="wait_time">等待时间</string>
+    <string name="wait_time_summary">%1$s 秒后自动打开</string>
+    <string name="wait_time_summary_zero">立刻跳转·不显示选择面板</string>
+    <string name="domain_name_preference">根据域名打开特定浏览器</string>
+    <string name="browser_not_show_list">隐藏与置顶应用</string>
+    <string name="hidden_apps_summary">隐藏不想看到的应用，或把常用的置顶</string>
+    <string name="hidden_apps_empty">没有可管理的应用\n\n当前系统里没有可作为链接处理程序的应用。</string>
+    <!-- 合并管理页的两个分区：隐藏 / 置顶 -->
+    <string name="app_tab_hidden">隐藏</string>
+    <string name="app_tab_stick">置顶</string>
+    <string name="stick_apps_empty">没有可管理的应用\n\n当前系统里没有可作为链接处理程序的应用。</string>
+
+    <!-- 等待时间弹窗内显示的纯数值（如「3.0 秒」）；0 秒改显示「立刻跳转」 -->
+    <string name="dialog_title_count_down">%1$s 秒</string>
+    <string name="dialog_title_count_down_zero">立刻跳转</string>
+    <string name="click_list_item_stop_count_down">点击列表项后取消自动打开</string>
+
+    <!-- 通用 -->
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+    <string name="none">无</string>
+    <string name="add_domain_name">添加域名规则</string>
+    <string name="edit_domain_name">编辑域名</string>
+    <string name="edit_rule_change_app">更改应用</string>
+    <string name="can_not_input_empty_char">不能输入空内容</string>
+
+    <!-- 提示 -->
+    <string name="text_has_no_url">文本中没有可识别的链接</string>
+    <string name="no_selectable_app">没有可选择的应用</string>
+    <string name="app_cannot_handle_link">该应用无法处理此链接（可能仅支持特定页面），请选择其他应用</string>
+    <string name="no_selectable_app_auto_open">没有可选择的应用，已用首选应用打开</string>
+    <string name="current_link_copied">已复制当前链接</string>
+    <string name="copy_link">复制链接</string>
+    <string name="share_link">分享链接</string>
+    <string name="share_link_title">分享链接</string>
+    <string name="qr_code">二维码</string>
+    <string name="qr_code_title">二维码</string>
+    <string name="qr_failed">生成二维码失败</string>
+    <string name="qr_saved">二维码已保存到相册</string>
+    <string name="qr_save_failed">保存二维码失败</string>
+    <string name="qr_save_action">保存二维码</string>
+    <string name="qr_share_action">分享二维码</string>
+    <string name="qr_share_title">分享二维码</string>
+    <string name="qr_share_failed">分享二维码失败</string>
+    <!-- 分享图片识别二维码 -->
+    <string name="image_share_no_image">分享的图片中没有找到内容</string>
+    <string name="qr_not_found_in_image">图片中未识别到二维码</string>
+    <string name="qr_text_copied">二维码内容已复制到剪贴板</string>
+    <!-- 分享菜单中「分享图片」入口的专属名称（区别于文本分享的「用其他浏览器打开」） -->
+    <string name="image_send_label">识别二维码</string>
+
+    <!-- 排序方式 -->
+    <string name="sort_mode">排序方式</string>
+    <string name="manual_sort">自定义排序</string>
+    <string name="manual_sort_summary">拖动调整应用顺序</string>
+    <string name="manual_sort_title">自定义排序</string>
+    <string name="manual_sort_done">完成</string>
+    <string name="manual_sort_hint">长按并上下拖动调整应用顺序</string>
+    <string name="manual_sort_handle">拖动排序</string>
+    <!-- 手动排序页里固定置顶的默认浏览器行，名称右侧的标签 -->
+    <string name="manual_sort_default_badge">默认</string>
+
+    <!-- 弹窗布局选项 -->
+    <string-array name="layout_mode_entries">
+        <item>列表</item>
+        <item>网格</item>
+        <item>双栏</item>
+    </string-array>
+    <string-array name="layout_mode_values">
+        <item>list</item>
+        <item>grid</item>
+        <item>dual</item>
+    </string-array>
+
+    <string-array name="sort_mode_entries">
+        <item>按使用情况排序</item>
+        <item>手动排序</item>
+    </string-array>
+    <string-array name="sort_mode_values">
+        <item>usage</item>
+        <item>manual</item>
+    </string-array>
+
+    <!-- 系统已验证域名规则（域名规则页「系统已验证」Tab） -->
+    <string name="tab_user_rules">用户自定义</string>
+    <string name="tab_verified_rules">系统已验证</string>
+    <string name="verified_master_switch">自动采用已验证的应用</string>
+    <string name="verified_master_help">将系统已验证的域名的对应应用作为默认打开方式</string>
+    <string name="verified_unknown_app">未知应用</string>
+    <string name="verified_disabled_hint">已关闭「自动采用已验证的应用」\n\n开启上方开关后，系统已验证的域名会在此列出并自动接管。</string>
+    <string name="reset_verified_title">重置为系统默认</string>
+    <string name="reset_verified_message">将恢复为系统当前验证结果：全部域名重新启用，目标应用恢复为系统默认。</string>
+    <string name="reset_verified_action">重置</string>
+    <string name="batch_enable">打开</string>
+    <string name="batch_disable">关闭</string>
+    <string name="not_supported_verified">此功能需要 Android 14 及以上</string>
+    <string name="no_verified_handlers">未发现系统已验证的域名</string>
+    <string name="verified_loading">正在加载…</string>
+    <string name="choose_default_app">选择默认打开应用</string>
+
+    <!-- 域名规则（单页双 Tab：用户自定义 / 系统已验证） -->
+    <string name="domain_rules">域名规则</string>
+    <string name="domain_rules_summary">自定义特定域名默认跳转应用</string>
+    <string name="custom_rules">自定义规则</string>
+    <string name="no_domain_rules">暂无域名规则</string>
+    <string name="delete_domain_rule_title">删除该域名规则？</string>
+
+    <!-- 新增域名规则弹窗：应用选择卡片 -->
+    <string name="add_rule_app_placeholder">选择应用</string>
+    <string name="add_rule_app_placeholder_hint">点击选择默认打开的应用</string>
+    <string name="add_rule_app_required">请先选择默认打开的应用</string>
+
+    <!-- 未设为默认浏览器时的顶部提示（对标 LinkSheet 的红色 Alert） -->
+    <string name="default_browser_alert_title">尚未接管链接打开</string>
+    <string name="default_browser_alert_message">把本应用设为系统默认打开方式后，可使用本应用接管链接浏览器打开方式的处理。</string>
+    <string name="default_browser_alert_action">去设置</string>
+    <string name="default_browser_settings_unavailable">无法打开系统默认浏览器设置，请到「设置 → 应用 → 默认应用」中手动设置</string>
+
+    <string name="add_rule_domain_title">添加域名规则</string>
+    <string name="add_rule_domain_hint">域名，如 a.com</string>
+    <string name="no_apps_for_domain">没有可处理该域名的应用</string>
+    <string name="app_rules_empty">暂无按应用归类的规则\n\n点击右下角选择应用后添加域名。</string>
+    <!-- 按应用视图：应用分组可展开，组内直接管理域名 -->
+    <string name="app_group_domain_count">%1$d 个域名</string>
+    <string name="app_group_expand">展开 %1$s 的域名规则</string>
+    <string name="app_group_collapse">收起 %1$s 的域名规则</string>
+    <string name="delete_domain_rule_message">删除「%1$s」后，该域名将不再固定使用此应用打开。</string>
+    <string name="domain_exists_confirm_title">该域名已有规则</string>
+    <string name="domain_exists_confirm_message">「%1$s」目前已配置为使用其他应用打开，继续将改为使用 %2$s 打开。</string>
+
+    <!-- 应用管理页「更多」菜单 / 弹窗底部「更多应用」入口 -->
+    <string name="show_hidden_in_more">在折叠菜单显示隐藏应用</string>
+    <string name="show_hidden_in_more_on">已开启：隐藏的应用会收进「更多应用」</string>
+    <string name="show_hidden_in_more_off">已关闭</string>
+    <string name="more_apps">更多应用</string>
+    <string name="more_apps_empty">还没有隐藏任何应用</string>
+
+    <!-- 链接 / 下载器（对标 LinkSheet 启用下载器） -->
+    <string name="links">链接</string>
+    <string name="link_rules">链接规则</string>
+    <string name="enable_downloader">启用下载器</string>
+    <string name="enable_downloader_summary">当链接为文件时弹窗显示下载按钮</string>
+    <string name="download">下载</string>
+    <string name="download_started">已开始下载</string>
+    <string name="download_via_app">用本应用下载</string>
+    <string name="download_chooser_title">下载方式</string>
+    <string name="download_dir">下载目录</string>
+    <string name="download_dir_pick">选择自定义目录</string>
+    <string name="download_dir_reset">恢复默认（系统下载目录）</string>
+    <string name="download_already_running">已有下载任务进行中</string>
+    <string name="default_downloader">默认下载器</string>
+    <string name="default_downloader_summary_none">未设置：点击下载按钮时询问</string>
+    <string name="default_downloader_summary_our">内置下载器</string>
+    <string name="default_downloader_pick_title">选择默认下载器</string>
+    <string name="notification_channel_download_progress">下载进度</string>
+    <string name="notification_channel_download_progress_desc">显示下载进度，支持暂停与取消</string>
+    <string name="notification_channel_download_done">下载完成</string>
+    <string name="notification_channel_download_done_desc">下载完成或失败的通知</string>
+    <string name="notification_download_preparing">正在准备下载…</string>
+    <string name="notification_download_progress">下载中 %1$d%%</string>
+    <string name="notification_download_indeterminate">下载中…</string>
+    <string name="notification_download_paused">已暂停 %1$d%%</string>
+    <string name="notification_download_paused_unknown">已暂停</string>
+    <string name="notification_download_complete">下载完成</string>
+    <string name="notification_download_complete_text">%1$s</string>
+    <string name="notification_download_failed">下载失败：%1$s</string>
+    <string name="notification_action_resume">继续</string>
+    <string name="notification_action_retry">重试</string>
+    <string name="download_action_open">打开</string>
+    <string name="download_failed_reason">下载失败：%1$s</string>
+
+    <!-- 实时更新（Live Update）状态栏胶囊 / 小米超级岛上的短文本，务必极简 -->
+    <string name="notification_live_short_preparing">准备中</string>
+    <string name="notification_live_short_paused">暂停 %1$d%%</string>
+    <string name="notification_live_short_paused_unknown">已暂停</string>
+
+    <!-- 打开下载好的安装包：缺少「安装未知应用」权限时引导用户授权 -->
+    <string name="apk_install_need_permission">请先在系统设置中为本应用开启「允许安装未知应用」，再安装此安装包</string>
+    <string name="apk_install_failed">无法打开安装包：未找到可处理该文件的应用</string>
+
+    <!-- 关于 -->
+    <string name="about">关于</string>
+    <string name="about_build_time_label">构建时间：</string>
+    <string name="about_info_desc">开发者主页</string>
+
+    <!-- 备份与还原 -->
+    <string name="backup_restore">备份与还原</string>
+    <string name="backup_restore_summary">导出配置到文件，或从文件恢复配置</string>
+    <string name="backup_action">备份配置</string>
+    <string name="restore_action">还原配置</string>
+    <string name="backup_file_name">openwith-backup-%1$s.json</string>
+    <string name="backup_saved">备份已保存</string>
+    <string name="backup_failed">备份保存失败</string>
+    <string name="restore_confirm_title">还原配置</string>
+    <string name="restore_confirm_message">当前设置与域名规则将被备份内容覆盖，此操作无法撤销。</string>
+    <string name="restore_done">还原完成</string>
+    <string name="restore_skipped">还原完成，已跳过 %1$d 项（应用未安装、目录不可用或系统已无此域名）</string>
+    <string name="restore_invalid_file">不是有效的备份文件</string>
+    <string name="restore_failed">还原失败：%1$s</string>
+
+    <!-- 长按菜单 -->
+    <string name="do_not_show_again">不再显示</string>
+    <string name="edit_domain">添加域名规则</string>
+    <string name="select_stick">置顶</string>
+    <string name="app_info">应用信息</string>
+    <string name="choose_browser_title">选择打开链接的浏览器</string>
+    <string name="cancel_stick">取消置顶</string>
+    <string name="cancel_hidden">取消隐藏</string>
+    <string name="toast_unhidden">已取消隐藏</string>
+
+    <!-- 多选菜单 -->
+    <string name="menu_delete">删除</string>
+    <string name="menu_pause">暂停</string>
+    <string name="menu_select_all">全选</string>
+    <string name="menu_invert_select">反选</string>
+
+    <!-- Interconnect 前台服务（仅第三方 App 触发域名选择时短暂出现，非常驻） -->
+    <string name="notification__channel_interconnect_name">Interconnect 服务</string>
+    <string name="notification__channel_interconnect_description">用于第三方 App 请求域名选择时维持服务前台运行</string>
+    <string name="notification_interconnect_description">正在处理域名选择…</string>
+
+    <!-- 在线更新（通道暂未启用，代码预留） -->
+    <string name="update_found">发现新版本 %1$s</string>
+    <string name="update_now">立刻更新</string>
+    <string name="update_backup">备用下载</string>
+    <string name="update_open_page">前往下载</string>
+    <string name="update_retry">重试</string>
+    <string name="update_install">安装</string>
+    <string name="update_ready_to_install">新版安装包已就绪，点击「安装」完成更新；关闭弹窗即放弃本次更新</string>
+    <string name="update_preparing">正在准备下载…</string>
+    <string name="update_downloading">正在下载…</string>
+    <string name="update_progress">已下载 %1$s / %2$s（%3$s/s）</string>
+    <string name="update_need_install_permission">需要允许安装未知应用</string>
+    <string name="update_download_failed">下载失败，请重试</string>
+    <string name="update_check">检查更新</string>
+    <string name="update_checking">正在检查更新…</string>
+    <string name="update_check_failed">检查更新失败</string>
+    <string name="update_already_latest">已是最新版本</string>
+    <string name="update_toast_new">发现新版本 %1$s</string>
+    <string name="update_not_configured">更新通道尚未配置</string>
+    <string name="about_summary_update">当前 %1$s · 可更新 %2$s</string>
+</resources>

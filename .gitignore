@@ -1,0 +1,47 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+build/
+.gradle/
+.kotlin/
+captures/
+
+# Local configuration file (sdk path, etc.)
+local.properties
+key.properties
+# 蒲公英更新通道密钥（构建期注入 BuildConfig，不进公开仓库）
+pgyer.properties
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+
+# WorkBuddy project data
+.workbuddy/
+
+# Log/analysis output
+analysis/
+
+# 内部文档（仅本地保留，不上传仓库）
+internal-docs/
+
+# Keystore / signing
+*.jks
+*.keystore
+key.properties

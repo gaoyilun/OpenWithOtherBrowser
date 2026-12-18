@@ -1,0 +1,52 @@
+<!--
+  「网格」布局的极简线稿预览：弹窗外框 + 3 列 × 2 行圆形图标。
+  与 ic_preview_layout_list 同一套线宽 / 外框尺寸，并排看能直接对比。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:tint="?attr/colorOnSurfaceVariant"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- 弹窗 / 面板外框 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M11,5 H37 A5,5 0 0 1 42,10 V38 A5,5 0 0 1 37,43 H11 A5,5 0 0 1 6,38 V10 A5,5 0 0 1 11,5 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.8" />
+
+    <!-- 上排三格 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12.4,16 A2.6,2.6 0 1 1 17.6,16 A2.6,2.6 0 1 1 12.4,16 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M21.4,16 A2.6,2.6 0 1 1 26.6,16 A2.6,2.6 0 1 1 21.4,16 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M30.4,16 A2.6,2.6 0 1 1 35.6,16 A2.6,2.6 0 1 1 30.4,16 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.6" />
+
+    <!-- 下排三格 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12.4,32 A2.6,2.6 0 1 1 17.6,32 A2.6,2.6 0 1 1 12.4,32 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M21.4,32 A2.6,2.6 0 1 1 26.6,32 A2.6,2.6 0 1 1 21.4,32 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M30.4,32 A2.6,2.6 0 1 1 35.6,32 A2.6,2.6 0 1 1 30.4,32 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.6" />
+</vector>

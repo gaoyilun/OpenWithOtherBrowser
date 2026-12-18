@@ -1,0 +1,5 @@
+# 蒲公英更新通道密钥模板（仅用于检测是否有新版，不参与下载）
+# 复制为 pgyer.properties（该文件已加入 .gitignore），填入从蒲公英后台获取的值。
+# 留空或删除该文件时蒲公英通道自动降级；总开关 UpdateConfig.ENABLED 仍为 false 时不会发任何请求。
+PGYER_API_KEY=
+PGYER_APP_KEY=

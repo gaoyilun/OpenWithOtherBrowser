@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「更多应用」弹窗内长按候选弹出的菜单：名单里本就是被隐藏的应用，
+     故提供「取消隐藏」把该应用移回主列表；不提供「置顶」（隐藏与置顶互斥）。 -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/popup_menu_cancel_hidden"
+        android:title="@string/cancel_hidden" />
+    <item
+        android:id="@+id/popup_menu_edit_domain_name"
+        android:title="@string/edit_domain" />
+    <item
+        android:id="@+id/popup_menu_app_info"
+        android:title="@string/app_info" />
+</menu>

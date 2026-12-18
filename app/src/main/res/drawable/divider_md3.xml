@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MD3 分隔线：1dp 的 colorOutlineVariant（比 legacy 的 listDivider 更淡、更符合 M3） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <size android:height="1dp" />
+    <solid android:color="?attr/colorOutlineVariant" />
+</shape>

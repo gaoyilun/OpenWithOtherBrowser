@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  警告卡片的「最浅底色」：colorError 以 8% alpha 叠加（MD3 state-layer 最低档），
+  视觉上只是表面色上蒙了一层极淡的红。
+  用 colorError 的低透明度而不是 colorErrorContainer：
+  errorContainer 的实色在部分 OEM 动态取色下会被取成中调红，与文字对比度塌掉
+  （实测 HyperOS）；8% 红叠在 surface 上的底色恒定偏浅，任何取色实现下
+  colorError 标题（surface 上 ≥6:1）与正文都可读。跟随深浅色与动态取色。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.08" android:color="?attr/colorError" />
+</selector>

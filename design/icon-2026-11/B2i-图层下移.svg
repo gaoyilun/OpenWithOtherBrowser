@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E5C7A"/>
+      <stop offset="100%" stop-color="#1E2E3F"/>
+    </linearGradient>
+    <filter id="sh" filterUnits="userSpaceOnUse" x="-64" y="-64" width="1152" height="1152">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#0A121A" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+
+  <!-- 底层：三叉，位置与 B2b 完全一致，仅置于窗口之下 -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="50" stroke-linecap="round" stroke-linejoin="round" filter="url(#sh)">
+    <path d="M577 512 C 646 512 674 296 748 296"/>
+    <path d="M577 512 H 748"/>
+    <path d="M577 512 C 646 512 674 728 748 728"/>
+  </g>
+  <g fill="#FFFFFF" filter="url(#sh)">
+    <circle cx="800" cy="296" r="44"/>
+    <circle cx="800" cy="512" r="44"/>
+    <circle cx="800" cy="728" r="44"/>
+  </g>
+
+  <!-- 上层：窗口不透明填充，压住三叉起点的圆头，边框保持完整 -->
+  <g filter="url(#sh)">
+    <rect x="207" y="342" width="340" height="340" rx="58" fill="url(#bg)" stroke="#FFFFFF" stroke-width="54"/>
+  </g>
+
+  <!-- 最上层：标题点与链接 -->
+  <circle cx="273" cy="398" r="13" fill="#FFFFFF"/>
+  <circle cx="318" cy="398" r="13" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="363" cy="398" r="13" fill="#FFFFFF" opacity="0.22"/>
+  <g transform="translate(377,512) scale(6.8) translate(-12,-12)" fill="none" stroke="#FFFFFF"
+     stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round" filter="url(#sh)">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0",
+  "notes": "首个版本：倒计时自动跳转、域名规则指定应用、分词修正、二维码与内置下载器",
+  "mandatory": false,
+  "apkUrl": "https://github.com/gaoyilun/OpenWithOtherBrowser/releases/download/v1.0/com.elleng.openwithotherbrowser-1.0-universal-release.apk",
+  "backupApkUrl": "https://gitee.com/gaoyilun/OpenWithOtherBrowser/releases/download/v1.0/com.elleng.openwithotherbrowser-1.0-universal-release.apk",
+  "fallbackUrl": "https://github.com/gaoyilun/OpenWithOtherBrowser/releases",
+  "sha256": "cabb41db98d3dd1af2549cd285ccc48f14f55ae326918b2f7aedc69b71f29ab7"
+}

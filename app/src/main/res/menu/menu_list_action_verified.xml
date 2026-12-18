@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 系统已验证页的多选菜单：批量「打开 / 关闭」已改为底部悬浮按钮，这里只保留选择操作 -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_select_all"
+        android:title="@string/menu_select_all" />
+    <item
+        android:id="@+id/menu_invert_select"
+        android:title="@string/menu_invert_select" />
+</menu>

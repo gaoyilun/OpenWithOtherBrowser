@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  链接选择页的根布局。
+  结构对应 chenmc 的 a1.g：遮罩 + 底部面板；子类可用 createContentView 在
+  索引 0 处插入自己的内容视图（多链接场景）。
+
+  Material 3 调整：
+  - 面板顶部加拖拽手柄（MD3 规范组件）；
+  - 容器色改用 surface container、28dp 大圆角（见 bg_bottom_sheet.xml）；
+  - 文字/强调色改用 MD3 语义属性，跟随动态取色与深色模式；
+  - 底部内边距由代码按导航栏 inset 动态设置（见 BaseResolveActivity），
+    避免 Android 15+ 强制 edge-to-edge 后内容被导航栏遮挡。
+
+  面板内顺序（自上而下）：
+  - dragHandle：MD3 拖拽手柄；
+  - linkCard：链接卡片（图标 + 第一行标题/第二行链接 + 操作按钮行）；
+  - topBar：标题【选择打开链接的浏览器】+ 右侧设置按钮；
+  - recyclerView：候选列表/网格，占满剩余空间，自身滚动。
+
+  面板的总高度由 BaseResolveActivity.capSheetHeight() 按内容自适应：
+  内容少时贴着内容，内容多时最高铺到状态栏下沿（不遮挡状态栏）并在面板内滚动。
+  默认浏览器命中时则以 COLLAPSED 起手、peek 约 30%，上滑再展开到最大高度。
+  draggableOnNestedScroll=true：在应用列表上滑动时由 BottomSheetBehavior 原生接管
+  拖拽（跟手 + 回弹）。松手后按位置/速度自然结算：滑过一半或快速上滑展开，
+  否则平滑回弹到折叠——不做任何状态拦截，保证一次手势只有一段自然动画。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/grayBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/scrim"
+        android:clickable="true"
+        android:importantForAccessibility="no"
+        android:visibility="invisible" />
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/sheetContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/bottomSheet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_bottom_sheet"
+            android:orientation="vertical"
+            app:behavior_peekHeight="0dp"
+            app:behavior_hideable="true"
+            app:behavior_skipCollapsed="true"
+            app:behavior_draggableOnNestedScroll="true"
+            app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+            <!-- MD3 底部面板拖拽手柄 -->
+            <View
+                android:id="@+id/dragHandle"
+                android:layout_width="32dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="4dp"
+                android:alpha="0.4"
+                android:background="@drawable/bg_drag_handle"
+                android:importantForAccessibility="no" />
+
+            <!--
+              链接卡片（对齐 LinkSheet）：上下两段——
+              上段 = 语言图标 + 链接完整信息（URL / host 各一行、不省略）+ 独立按钮行
+              （复制 / 分享 / 二维码 / 下载，靠右）；
+              现位于面板最上方，标题行在其下方。
+            -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/linkCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="8dp"
+                app:cardBackgroundColor="?attr/colorSurfaceContainer"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:contentPadding="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- 第一行：图标 + 链接信息（占满整行，完整显示） -->
+                    <LinearLayout
+                        android:id="@+id/linkTextGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:id="@+id/linkIconFrame"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp">
+
+                            <com.google.android.material.imageview.ShapeableImageView
+                                android:id="@+id/linkIcon"
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:scaleType="fitCenter"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_language_24" />
+
+                            <!-- 抓取网页图标 / 标题期间显示旋转圆圈，替代静态地球图标 -->
+                            <com.google.android.material.progressindicator.CircularProgressIndicator
+                                android:id="@+id/linkIconProgress"
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:layout_gravity="center"
+                                android:indeterminate="true"
+                                android:visibility="gone"
+                                app:indicatorSize="20dp"
+                                app:trackThickness="2dp" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minWidth="0dp"
+                            android:orientation="vertical">
+
+                            <!-- 第一行：左侧域名 / 网页标题 / 文件名，右侧文件大小（仅文件链接，浅色字重） -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/linkLine1"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:ellipsize="end"
+                                    android:singleLine="true"
+                                    android:textAppearance="?attr/textAppearanceTitleSmall"
+                                    android:textColor="?attr/colorOnSurface" />
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/linkFileSize"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:visibility="gone"
+                                    android:singleLine="true"
+                                    android:textAppearance="?attr/textAppearanceBodySmall"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:includeFontPadding="false" />
+                            </LinearLayout>
+
+                            <!-- 第二行：原完整链接，字号 / 颜色沿用域名样式 -->
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/linkLine2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:singleLine="true"
+                                android:textAppearance="?attr/textAppearanceBodySmall"
+                                android:textColor="?attr/colorOnSurfaceVariant" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!--
+                      分词态容器：把链接拆成可勾选的片段（默认隐藏，进入分词态时显示）。
+                      外套 NestedScrollView 并限高（代码按屏幕比例设置 layoutParams.height），
+                      解决长链接 token 流式换行把卡片撑满、挤走应用列表的问题；
+                      纵向滑在这个容器内滚动浏览，横向滑仍由 token 的多选手势接管。
+                    -->
+                    <androidx.core.widget.NestedScrollView
+                        android:id="@+id/tokenChipScroll"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fillViewport="false"
+                        android:overScrollMode="never"
+                        android:scrollbars="none"
+                        android:visibility="gone">
+
+                        <com.google.android.material.chip.ChipGroup
+                            android:id="@+id/tokenChipGroup"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:chipSpacingHorizontal="2dp"
+                            app:chipSpacingVertical="2dp" />
+                    </androidx.core.widget.NestedScrollView>
+
+                    <!-- 操作按钮行：左侧为分词态操作（编辑整段 / 完成），右侧为常规操作 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- 分词态操作：与常规按钮同一行的左侧（默认隐藏） -->
+                        <LinearLayout
+                            android:id="@+id/tokenActionBar"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="start|center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/tokenEditAllButton"
+                                style="@style/Widget.Material3.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:minWidth="0dp"
+                                android:minHeight="0dp"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp"
+                                android:text="@string/token_edit_all"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <!-- 撑开左右两侧 -->
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <!-- 编辑按钮：常驻显示。分词开→进分词态；分词关→直接编辑全部；分词态内再点=保存退出 -->
+                        <ImageButton
+                            android:id="@+id/editTokenButton"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/token_edit"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_token_edit"
+                            app:tint="?attr/colorOnSurfaceVariant"
+                            android:visibility="visible" />
+
+                        <ImageButton
+                            android:id="@+id/copyButton"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/copy_link"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_content_copy_24"
+                            app:tint="?attr/colorOnSurfaceVariant" />
+
+                        <ImageButton
+                            android:id="@+id/shareButton"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/share_link"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_share_24"
+                            app:tint="?attr/colorOnSurfaceVariant" />
+
+                        <ImageButton
+                            android:id="@+id/qrCodeButton"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/qr_code"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_qr_code_24"
+                            app:tint="?attr/colorOnSurfaceVariant" />
+
+                        <ImageButton
+                            android:id="@+id/downloadButton"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/download"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_download_24"
+                            app:tint="?attr/colorOnSurfaceVariant"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!--
+              topBar：右侧「设置图标 / 倒计时」互斥槽位（chenmc 原右上角设置位）。
+              设置按钮改为图标按钮，靠右对齐并预留合理间距；位于链接卡片下方。
+            -->
+            <LinearLayout
+                android:id="@+id/topBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="28dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/sheetTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_gravity="center_vertical"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:text="@string/choose_browser_title"
+                    android:textAppearance="?attr/textAppearanceTitleSmall"
+                    android:textColor="?attr/colorOnSurface" />
+
+                <FrameLayout
+                    android:id="@+id/actionSlot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/settingsIconButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:contentDescription="@string/settings"
+                        app:icon="@drawable/ic_settings_24"
+                        app:iconTint="?attr/colorOnSurface"
+                        app:iconGravity="textStart"
+                        style="?attr/materialIconButtonStyle" />
+
+
+                </FrameLayout>
+            </LinearLayout>
+
+            <!--
+              列表/网格占满面板剩余空间（0dp + weight=1），自身在其中滚动。
+            -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:paddingHorizontal="8dp"
+                android:paddingBottom="4dp" />
+        </LinearLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</FrameLayout>

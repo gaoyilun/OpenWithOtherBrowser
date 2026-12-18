@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      候选项高度。必须在 dimens 里定义一份而不是写在布局里写死，
+      因为 BaseResolveActivity 计算「面板限高」时要用它推出列表的自然高度
+      （面板限高不能靠测量 —— 测量永远比数据提交慢一拍，会先弹过头再缩回来）。
+    -->
+    <dimen name="resolve_item_height">56dp</dimen>
+
+    <!-- 网格布局每行列数 -->
+    <integer name="grid_span_count">4</integer>
+</resources>

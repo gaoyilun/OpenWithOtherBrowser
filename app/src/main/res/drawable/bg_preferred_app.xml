@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  默认应用（首选项）整块浅色底色：MD3 的 primaryContainer 语义色，
+  自动跟随动态取色与深色模式。圆角让整块（图标+文字）外圈更醒目。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/colorPrimaryContainer" />
+    <corners android:radius="12dp" />
+</shape>

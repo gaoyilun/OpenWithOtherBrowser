@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 域名规则页工具栏菜单：仅在「系统已验证」Tab 显示「重置为系统默认」 -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_reset_verified"
+        android:title="@string/reset_verified_title"
+        app:showAsAction="never" />
+</menu>

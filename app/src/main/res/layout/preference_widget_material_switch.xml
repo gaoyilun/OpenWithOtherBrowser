@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Preference 行内的 MD3 开关。
+
+  为什么不用库自带的：androidx.preference 的 SwitchPreference 默认挂
+  @layout/preference_widget_switch（**平台 android.widget.Switch**），
+  SwitchPreferenceCompat 则是 SwitchCompat——两者都不是 MD3 的 MaterialSwitch
+  （无 MD3 的轨道圆角、图标、选中色）。
+
+  focusable/clickable=false 与官方实现一致：点击交给整行处理，
+  由 TwoStatePreference.onClick 统一翻转，避免「点开关」与「点行」两条路径。
+-->
+<com.google.android.material.materialswitch.MaterialSwitch
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/switchWidget"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@null"
+    android:clickable="false"
+    android:focusable="false" />

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  二维码弹窗的内容视图：白底 ImageView 承载二维码位图，整体在对话框内水平居中。
+  白底保证深色模块对比度，扫码可识别。
+  保存 / 分享入口放在对话框底部操作行（与「确定」同一行），不再长按图片。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <ImageView
+        android:id="@+id/qrImageView"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:background="@android:color/white"
+        android:contentDescription="@string/qr_code"
+        android:scaleType="fitCenter" />
+</LinearLayout>

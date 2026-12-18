@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      基础主题：Material 3 Expressive（最新 MD3 演进）+ DayNight（支持深色模式）。
+
+      - 不再硬编码配色：MD3 语义色由主题提供，运行时再用 DynamicColors
+        （Material You）把系统壁纸取色注入，实现动态取色；不支持时回落到
+        Material 3 基线调色板，保证对比度合规。
+      - 状态栏 / 导航栏设为透明并配合 WindowInsets 处理，实现 edge-to-edge
+        （Android 15+ 对 targetSdk 35+ 强制 edge-to-edge，必须自行处理 insets，
+        否则内容会被系统栏遮挡）。
+
+      层级结构（审查 #32）：完整属性集放在 AppTheme.Base；昼 / 夜的 AppTheme
+      都以它为 parent、只覆盖系统栏图标明暗。若夜间用完整 parent 重声明，
+      preferenceTheme / popupMenuStyle / windowActionModeOverlay 等会全部丢失。
+    -->
+    <style name="AppTheme.Base" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+        <!-- edge-to-edge：内容绘制到系统栏之下，由各页面用 WindowInsets 自行避让 -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- 关闭系统对导航栏的强制对比度处理（否则系统会在透明导航栏上再盖一层灰底） -->
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+
+        <!--
+          ActionMode（列表长按多选顶栏）覆盖在 Toolbar 之上，而不是在 Toolbar
+          下方另起一栏（否则列表页会出现「双顶栏」）。
+        -->
+        <item name="windowActionModeOverlay">true</item>
+
+        <!--
+          PreferenceFragmentCompat 的样式来源：androidx.preference 默认走
+          PreferenceThemeOverlay → 一堆 **Material 1（legacy）** 样式
+          （preference_material.xml + 平台 Switch）。这里整体换成 MD3 版式。
+          不设这一条，设置页就会退化成非 MD3（开关是平台样式、文字是 legacy 字型）。
+        -->
+        <item name="preferenceTheme">@style/AppPreferenceTheme</item>
+
+        <!--
+          菜单统一走 Material 3 样式：
+          - popupMenuStyle：长按应用弹出的 PopupMenu（appcompat）由此生效；
+          - actionOverflowMenuStyle：顶栏右上角「溢出菜单」由此生效。
+          不显式指定时，appcompat 的 PopupMenu 会回落到 M2 外观，正是之前
+          「菜单不 MD3」的根因。material 1.14 提供的 M3 样式名为
+          Widget.Material3.PopupMenu。
+        -->
+        <item name="popupMenuStyle">@style/Widget.Material3.PopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.Material3.PopupMenu</item>
+    </style>
+
+    <!-- 浅色：状态栏 / 导航栏图标用深色 -->
+    <style name="AppTheme" parent="AppTheme.Base">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+    </style>
+
+    <!-- ========== 设置页（Preference）的 MD3 版式 ========== -->
+    <style name="AppPreferenceTheme" parent="PreferenceThemeOverlay">
+        <item name="preferenceStyle">@style/AppPreference.Md3</item>
+        <item name="preferenceCategoryStyle">@style/AppPreference.Category.Md3</item>
+        <item name="preferenceScreenStyle">@style/AppPreference.Screen.Md3</item>
+        <item name="dialogPreferenceStyle">@style/AppPreference.Dialog.Md3</item>
+        <item name="switchPreferenceStyle">@style/AppPreference.Switch.Md3</item>
+        <!-- 列表分隔线：legacy 的 preference_list_divider_material 换成 1dp 的 M3 outlineVariant -->
+        <item name="preferenceFragmentStyle">@style/AppPreference.Fragment.Md3</item>
+    </style>
+
+    <style name="AppPreference.Md3" parent="Preference.Material">
+        <item name="android:layout">@layout/preference_md3</item>
+    </style>
+
+    <style name="AppPreference.Category.Md3" parent="Preference.Category.Material">
+        <item name="android:layout">@layout/preference_category_md3</item>
+    </style>
+
+    <style name="AppPreference.Screen.Md3" parent="Preference.PreferenceScreen.Material">
+        <item name="android:layout">@layout/preference_md3</item>
+    </style>
+
+    <style name="AppPreference.Dialog.Md3" parent="Preference.DialogPreference.Material">
+        <item name="android:layout">@layout/preference_md3</item>
+    </style>
+
+    <!--
+      留给仍在使用 androidx SwitchPreference 的地方（本项目设置页已改用
+      MaterialSwitchPreference，这里保持一致，避免有人改回去后开关又变平台样式）。
+    -->
+    <style name="AppPreference.Switch.Md3" parent="Preference.SwitchPreference.Material">
+        <item name="android:layout">@layout/preference_md3</item>
+        <item name="android:widgetLayout">@layout/preference_widget_material_switch</item>
+    </style>
+
+    <style name="AppPreference.Fragment.Md3" parent="PreferenceFragment.Material">
+        <!-- 设置主页不再画行间分割线：MD3 的列表用间距与分组标题区分区块，
+             1dp 线在深色/浅色下都显得脏，且最后一行下方的线是纯多余。 -->
+        <item name="android:divider">@null</item>
+        <item name="android:dividerHeight">0dp</item>
+    </style>
+
+    <!-- 桌面入口等常规页面沿用基础主题（保留 .Light 名以兼容既有 manifest 引用） -->
+    <style name="AppTheme.Light" parent="AppTheme" />
+
+    <!--
+      链接选择页的透明主题：避免每次打开链接都闪一下窗口。
+      对应 chenmc 的 AppTheme.TranslucentTheme。
+    -->
+    <style name="AppTheme.Translucent" parent="AppTheme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <!--
+          不再设置 windowTranslucentStatus / windowTranslucentNavigation（审查 P3#2）：
+          API 30+ 系统遇到这两个属性会无视 windowLightStatusBar/NavigationBar 的亮暗设置，
+          导致深色模式状态栏图标仍按浅色绘制，并在部分机型导航栏叠加灰底。
+          透明效果已由 AppTheme.Base 的 statusBarColor/navigationBarColor=transparent
+          + 各页 SystemBars.enableEdgeToEdge 自行处理 insets 实现。
+        -->
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <!--
+      底部面板的容器形状：Material 3 规范用 28dp 大圆角（Expressive 进一步加大）。
+      形状资源名用 Material3（库里没有 Material3Expressive 版的 ShapeAppearance，
+      Expressive 的形状是通过主题的 shapeCornerSize* 属性整体放大的）。
+      实际圆角在 @drawable/bg_bottom_sheet 里使用。
+    -->
+    <style name="ShapeAppearance.App.BottomSheet" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+</resources>

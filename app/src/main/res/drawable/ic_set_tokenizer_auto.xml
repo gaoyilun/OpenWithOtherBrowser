@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <!-- Material Design Icons: text-shadow（自动进入/分词态），Templarian，Apache-2.0 -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M3,3H15V5H3V3M3,7H15V9H3V7M3,11H9V13H3V11M17,11H21V13H17V11M13,15H21V17H13V15M13,19H21V21H13V19M3,15H9V17H3V15M3,19H9V21H3V19Z" />
+</vector>
